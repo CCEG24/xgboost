@@ -10,20 +10,26 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 import warnings
 import joblib
+import kagglehub
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 # ---- Config section ----
-fileName = "googl_stock.csv"
-targets = ["Close"]
+useKaggleHub = False
+kaggleDb = 'playground-series-s6e4'
+fileName = "irrigationTrain.csv"
+targets = ["Irrigation_Need"]
 topFeatures = []
-dropToAvoidLeakage = ["High", "Low"]
+dropToAvoidLeakage = []
 dateColumn = "Date"
 encodingMethod = "target"  # "target", "onehot", or "ordinal"
 highCardThreshold = 15
 bestParams = {}
 
-filePath = "/Users/chenyige/Documents/python/001_machineLearning/datasets/" + fileName
+if not useKaggleHub:
+    filePath = "/Users/chenyige/Documents/python/001_machineLearning/datasets/" + fileName
+else:
+    filePath = kagglehub.competition_download(kaggleDb)
 
 # ---- Custom target encoder since sklearn's is broken on Kaggle ----
 class ManualTargetEncoder(BaseEstimator, TransformerMixin):
